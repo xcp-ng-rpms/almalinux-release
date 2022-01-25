@@ -248,7 +248,7 @@ install -p -m 0644 %{SOURCE600} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
 %{_sysconfdir}/pki/sb-certs/*.cer
 %{_datadir}/pki/sb-certs/*.cer
 
-%files -n almalinux-stream-repos
+%files -n almalinux-repos
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux.repo
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-addons.repo
 # %config(noreplace) %{_sysconfdir}/dnf/vars/stream
