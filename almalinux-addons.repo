@@ -122,7 +122,7 @@ repo_gpgcheck=0
 metadata_expire=6h
 enabled=0
 
-[extras-common]
+[extras]
 name=AlmaLinux 9.0-beta - Extras packages
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/9.0-beta/extras
 # baseurl=https://repo.almalinux.org/almalinux/9.0-beta/extras/$basearch/os/
@@ -133,7 +133,7 @@ metadata_expire=6h
 countme=1
 enabled=1
 
-[extras-common-source]
+[extras-source]
 name=AlmaLinux 9.0-beta - Extras packages - Source
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/9.0-beta/extras-source
 # baseurl=https://repo.almalinux.org/almalinux/9.0-beta/extras/$basearch/os/
