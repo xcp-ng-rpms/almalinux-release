@@ -12,7 +12,7 @@ enabled=1
 [baseos-debug]
 name=AlmaLinux 9.0-beta - BaseOS - Debug
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/9.0-beta/baseos-debug
-# baseurl=https://repo.almalinux.org/almalinux/9.0-beta/BaseOS/$basearch/os/
+# baseurl=https://repo.almalinux.org/almalinux/9.0-beta/BaseOS/debug/$basearch/
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-9
 gpgcheck=1
 repo_gpgcheck=0
@@ -22,7 +22,7 @@ enabled=0
 [baseos-source]
 name=AlmaLinux 9.0-beta - BaseOS - Source
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/9.0-beta/baseos-source
-# baseurl=https://repo.almalinux.org/almalinux/9.0-beta/BaseOS/$basearch/os/
+# baseurl=https://repo.almalinux.org/almalinux/9.0-beta/BaseOS/Source/
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-9
 gpgcheck=1
 repo_gpgcheck=0
@@ -43,7 +43,7 @@ enabled=1
 [appstream-debug]
 name=AlmaLinux 9.0-beta - AppStream - Debug
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/9.0-beta/appstream-debug
-# baseurl=https://repo.almalinux.org/almalinux/9.0-beta/AppStream/$basearch/os/
+# baseurl=https://repo.almalinux.org/almalinux/9.0-beta/AppStream/debug/$basearch/
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-9
 gpgcheck=1
 repo_gpgcheck=0
@@ -53,7 +53,7 @@ enabled=0
 [appstream-source]
 name=AlmaLinux 9.0-beta - AppStream - Source
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/9.0-beta/appstream-source
-# baseurl=https://repo.almalinux.org/almalinux/9.0-beta/AppStream/$basearch/os/
+# baseurl=https://repo.almalinux.org/almalinux/9.0-beta/AppStream/Source/
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-9
 gpgcheck=1
 repo_gpgcheck=0
@@ -74,7 +74,7 @@ enabled=0
 [crb-debug]
 name=AlmaLinux 9.0-beta - CRB - Debug
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/9.0-beta/crb-debug
-# baseurl=https://repo.almalinux.org/almalinux/9.0-beta/CRB/$basearch/os/
+# baseurl=https://repo.almalinux.org/almalinux/9.0-beta/CRB/debug/$basearch/
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-9
 gpgcheck=1
 repo_gpgcheck=0
@@ -84,7 +84,7 @@ enabled=0
 [crb-source]
 name=AlmaLinux 9.0-beta - CRB - Source
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/9.0-beta/crb-source
-# baseurl=https://repo.almalinux.org/almalinux/9.0-beta/CRB/$basearch/os/
+# baseurl=https://repo.almalinux.org/almalinux/9.0-beta/CRB/Source/
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-9
 gpgcheck=1
 repo_gpgcheck=0
