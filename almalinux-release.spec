@@ -7,14 +7,13 @@
 
 Name:           almalinux-release
 Version:        %{major}.%{minor}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        %{distro} release files
 License:        GPLv2
 URL:            https://almalinux.org
 # BuildArch:      noarch
 
 Provides:       centos-release = %{version}-%{release}
-Provides:       centos-stream-release = %{version}-%{release}
 
 # Required for a lorax run (to generate install media)
 Requires:       almalinux-repos = %{version}-%{release}
@@ -264,5 +263,9 @@ install -p -m 0644 %{SOURCE600} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
 
 
 %changelog
+* Thu Apr 21 2022 Andrew Lukoshko <alukoshko@almalinux.org> - 9.0-2
+- Update repo URLs
+- Remove centos-stream-release from provides
+
 * Mon Jan 24 2022 Andrew Lukoshko <alukoshko@almalinux.org> - 9.0-1
 - Initial release for 9.0 beta
