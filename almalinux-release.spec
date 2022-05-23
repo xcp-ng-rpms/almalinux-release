@@ -3,15 +3,12 @@
 %global major   9
 %global minor   0
 
-%global beta Beta
-
 Name:           almalinux-release
 Version:        %{major}.%{minor}
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        %{distro} release files
 License:        GPLv2
 URL:            https://almalinux.org
-# BuildArch:      noarch
 
 Provides:       centos-release = %{version}-%{release}
 
@@ -49,8 +46,17 @@ Source402:      clsecureboot001.cer
 # Fwupd signing certificate
 Source403:      clsecureboot001.cer
 
-Source500:      almalinux.repo
-Source501:      almalinux-addons.repo
+Source500:      almalinux-appstream.repo
+Source501:      almalinux-baseos.repo
+Source502:      almalinux-crb.repo
+Source503:      almalinux-extras.repo
+Source504:      almalinux-highavailability.repo
+Source505:      almalinux-resilientstorage.repo
+Source506:      almalinux-sap.repo
+Source507:      almalinux-saphana.repo
+# Only for x86_64
+Source508:      almalinux-nfv.repo
+Source509:      almalinux-rt.repo
 
 Source600:      RPM-GPG-KEY-AlmaLinux-9
 
@@ -134,6 +140,8 @@ cat > %{buildroot}%{_rpmmacrodir}/macros.dist << EOF
 # dist macros.
 
 %%__bootstrap ~bootstrap
+%%almalinux_ver %{major}
+%%almalinux %{major}
 %%centos_ver %{major}
 %%centos %{major}
 %%rhel %{major}
@@ -215,6 +223,17 @@ ln -sr %{buildroot}%{_datadir}%{_datadir}/pki/sb-certs/secureboot-kernel-s390x.c
 install -d -m 0755 %{buildroot}%{_sysconfdir}/yum.repos.d
 install -p -m 0644 %{SOURCE500} %{buildroot}%{_sysconfdir}/yum.repos.d/
 install -p -m 0644 %{SOURCE501} %{buildroot}%{_sysconfdir}/yum.repos.d/
+install -p -m 0644 %{SOURCE502} %{buildroot}%{_sysconfdir}/yum.repos.d/
+install -p -m 0644 %{SOURCE503} %{buildroot}%{_sysconfdir}/yum.repos.d/
+install -p -m 0644 %{SOURCE504} %{buildroot}%{_sysconfdir}/yum.repos.d/
+install -p -m 0644 %{SOURCE505} %{buildroot}%{_sysconfdir}/yum.repos.d/
+install -p -m 0644 %{SOURCE506} %{buildroot}%{_sysconfdir}/yum.repos.d/
+install -p -m 0644 %{SOURCE507} %{buildroot}%{_sysconfdir}/yum.repos.d/
+# RT and NFV are only for x86_64
+%ifarch x86_64
+install -p -m 0644 %{SOURCE508} %{buildroot}%{_sysconfdir}/yum.repos.d/
+install -p -m 0644 %{SOURCE509} %{buildroot}%{_sysconfdir}/yum.repos.d/
+%endif
 
 # dnf variables
 install -d -m 0755 %{buildroot}%{_sysconfdir}/dnf/vars
@@ -263,6 +282,11 @@ install -p -m 0644 %{SOURCE600} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
 
 
 %changelog
+* Mon May 23 2022 Andrew Lukoshko <alukoshko@almalinux.org> - 9.0-3
+- 9.0 stable
+- Split repo files
+- Add SAP and SAPHANA repos
+
 * Thu Apr 21 2022 Andrew Lukoshko <alukoshko@almalinux.org> - 9.0-2
 - Update repo URLs
 - Remove centos-stream-release from provides
