@@ -197,7 +197,11 @@ enable dbus-broker.service
 enable iscsi.service
 enable iscsid.socket
 enable iscsiuio.socket
-enable iscsi-onboot.service 
+enable iscsi-onboot.service
+
+# Enable logrotate.timer
+# https://bugzilla.redhat.com/show_bug.cgi?id=1977865
+enable logrotate.timer 
 
 # Enable greenboot
 # https://bugzilla.redhat.com/show_bug.cgi?id=2005552
@@ -212,3 +216,6 @@ enable redboot-task-runner.service
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=2013299
 enable low-memory-monitor.service
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2049627
+enable switcheroo-control.service

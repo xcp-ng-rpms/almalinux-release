@@ -273,9 +273,18 @@ install -p -m 0644 %{SOURCE600} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
 %{_datadir}/pki/sb-certs/*.cer
 
 %files -n almalinux-repos
-%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux.repo
-%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-addons.repo
-# %config(noreplace) %{_sysconfdir}/dnf/vars/stream
+%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-appstream.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-baseos.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-crb.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-extras.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-highavailability.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-resilientstorage.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-sap.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-saphana.repo
+%ifarch x86_64
+%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-nfv.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-rt.repo
+%endif
 
 %files -n almalinux-gpg-keys
 %{_sysconfdir}/pki/rpm-gpg
