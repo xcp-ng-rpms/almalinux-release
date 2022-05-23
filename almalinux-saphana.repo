@@ -7,7 +7,7 @@ gpgcheck=1
 countme=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-9
 metadata_expire=86400
-enabled_metadata=1
+enabled_metadata=0
 
 [saphana-debug]
 name=AlmaLinux $releasever - SAPHANA - Debug
