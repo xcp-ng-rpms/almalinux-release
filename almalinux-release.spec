@@ -54,9 +54,10 @@ Source504:      almalinux-highavailability.repo
 Source505:      almalinux-resilientstorage.repo
 Source506:      almalinux-sap.repo
 Source507:      almalinux-saphana.repo
+Source508:      almalinux-plus.repo
 # Only for x86_64
-Source508:      almalinux-nfv.repo
-Source509:      almalinux-rt.repo
+Source510:      almalinux-nfv.repo
+Source511:      almalinux-rt.repo
 
 Source600:      RPM-GPG-KEY-AlmaLinux-9
 
@@ -230,10 +231,11 @@ install -p -m 0644 %{SOURCE504} %{buildroot}%{_sysconfdir}/yum.repos.d/
 install -p -m 0644 %{SOURCE505} %{buildroot}%{_sysconfdir}/yum.repos.d/
 install -p -m 0644 %{SOURCE506} %{buildroot}%{_sysconfdir}/yum.repos.d/
 install -p -m 0644 %{SOURCE507} %{buildroot}%{_sysconfdir}/yum.repos.d/
+install -p -m 0644 %{SOURCE508} %{buildroot}%{_sysconfdir}/yum.repos.d/
 # RT and NFV are only for x86_64
 %ifarch x86_64
-install -p -m 0644 %{SOURCE508} %{buildroot}%{_sysconfdir}/yum.repos.d/
-install -p -m 0644 %{SOURCE509} %{buildroot}%{_sysconfdir}/yum.repos.d/
+install -p -m 0644 %{SOURCE510} %{buildroot}%{_sysconfdir}/yum.repos.d/
+install -p -m 0644 %{SOURCE511} %{buildroot}%{_sysconfdir}/yum.repos.d/
 %endif
 
 # dnf variables
@@ -282,6 +284,7 @@ install -p -m 0644 %{SOURCE600} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-resilientstorage.repo
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-sap.repo
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-saphana.repo
+%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-plus.repo
 %ifarch x86_64
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-nfv.repo
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-rt.repo
