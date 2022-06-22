@@ -5,7 +5,7 @@
 
 Name:           almalinux-release
 Version:        %{major}.%{minor}
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        %{distro} release files
 License:        GPLv2
 URL:            https://almalinux.org
@@ -295,6 +295,9 @@ install -p -m 0644 %{SOURCE600} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
 
 
 %changelog
+* Wed Jun 22 2022 Andrew Lukoshko <alukoshko@almalinux.org> - 9.0-4
+- Fix AlmaLinux version in EULA
+
 * Mon May 23 2022 Andrew Lukoshko <alukoshko@almalinux.org> - 9.0-3
 - 9.0 stable
 - Split repo files
