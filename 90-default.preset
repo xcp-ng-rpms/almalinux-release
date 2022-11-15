@@ -213,9 +213,14 @@ enable greenboot-status.service
 enable greenboot-task-runner.service
 enable redboot-auto-reboot.service
 enable redboot-task-runner.service
+# https://bugzilla.redhat.com/show_bug.cgi?id=2108625
+enable greenboot-service-monitor.service
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=2013299
 enable low-memory-monitor.service
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=2049627
 enable switcheroo-control.service
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2106811
+enable clevis-luks-askpass.path

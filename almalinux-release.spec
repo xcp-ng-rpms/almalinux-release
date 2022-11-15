@@ -1,11 +1,11 @@
 %global distro  AlmaLinux
-%global release_name Emerald Puma
+%global release_name Lime Lynx
 %global major   9
-%global minor   0
+%global minor   1
 
 Name:           almalinux-release
 Version:        %{major}.%{minor}
-Release:        4%{?dist}
+Release:        1.9%{?dist}
 Summary:        %{distro} release files
 License:        GPLv2
 URL:            https://almalinux.org
@@ -296,6 +296,9 @@ install -p -m 0644 %{SOURCE600} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
 
 
 %changelog
+* Tue Nov 15 2022 Andrew Lukoshko <alukoshko@almalinux.org> - 9.1-1.9
+- 9.1 stable
+
 * Wed Jun 22 2022 Andrew Lukoshko <alukoshko@almalinux.org> - 9.0-4
 - Fix AlmaLinux version in EULA
 
