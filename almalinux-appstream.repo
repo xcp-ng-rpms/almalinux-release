@@ -9,7 +9,7 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-9
 metadata_expire=86400
 enabled_metadata=1
 
-[appstream-debug]
+[appstream-debuginfo]
 name=AlmaLinux $releasever - AppStream - Debug
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/$releasever/appstream-debug
 # baseurl=https://repo.almalinux.org/vault/$releasever/AppStream/debug/$basearch/

@@ -9,7 +9,7 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-9
 metadata_expire=86400
 enabled_metadata=1
 
-[baseos-debug]
+[baseos-debuginfo]
 name=AlmaLinux $releasever - BaseOS - Debug
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/$releasever/baseos-debug
 # baseurl=https://repo.almalinux.org/vault/$releasever/BaseOS/debug/$basearch/

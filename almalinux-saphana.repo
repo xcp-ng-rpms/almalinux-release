@@ -9,7 +9,7 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-9
 metadata_expire=86400
 enabled_metadata=0
 
-[saphana-debug]
+[saphana-debuginfo]
 name=AlmaLinux $releasever - SAPHANA - Debug
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/$releasever/saphana-debug
 # baseurl=https://repo.almalinux.org/vault/$releasever/SAPHANA/debug/$basearch/

@@ -9,7 +9,7 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-9
 metadata_expire=86400
 enabled_metadata=0
 
-[nfv-debug]
+[nfv-debuginfo]
 name=AlmaLinux $releasever - NFV - Debug
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/$releasever/nfv-debug
 # baseurl=https://repo.almalinux.org/vault/$releasever/NFV/debug/$basearch/

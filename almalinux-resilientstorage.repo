@@ -9,7 +9,7 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-9
 metadata_expire=86400
 enabled_metadata=0
 
-[resilientstorage-debug]
+[resilientstorage-debuginfo]
 name=AlmaLinux $releasever - ResilientStorage - Debug
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/$releasever/resilientstorage-debug
 # baseurl=https://repo.almalinux.org/vault/$releasever/ResilientStorage/debug/$basearch/
