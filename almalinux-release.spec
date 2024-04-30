@@ -68,6 +68,7 @@ Summary: %{distro} public secureboot certificates
 Group: System Environment/Base
 Provides: system-sb-certs = %{version}-%{release}
 Provides: redhat-sb-certs = %{version}-%{release}
+Provides: centos-sb-certs = %{version}-%{release}
 
 %package -n almalinux-repos
 Summary:        %{distro} package repositories
