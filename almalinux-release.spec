@@ -1,7 +1,7 @@
 %global distro  AlmaLinux
-%global release_name Shamrock Pampas Cat
+%global release_name Seafoam Ocelot
 %global major   9
-%global minor   3
+%global minor   4
 
 Name:           almalinux-release
 Version:        %{major}.%{minor}
@@ -333,6 +333,9 @@ install -p -m 0644 %{SOURCE600} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
 
 
 %changelog
+* Tue Apr 30 2024 Andrew Lukoshko <alukoshko@almalinux.org> - 9.4-1
+- 9.4 stable
+
 * Tue Nov 07 2023 Andrew Lukoshko <alukoshko@almalinux.org> - 9.3-1
 - 9.3 stable
 
