@@ -2,6 +2,7 @@
 %global release_name Seafoam Ocelot
 %global major   9
 %global minor   4
+%global eol_date 2032-06-01
 
 Name:           almalinux-release
 Version:        %{major}.%{minor}
@@ -147,6 +148,7 @@ ALMALINUX_MANTISBT_PROJECT="AlmaLinux-%{major}"
 ALMALINUX_MANTISBT_PROJECT_VERSION="%{major}.%{minor}"
 REDHAT_SUPPORT_PRODUCT="%{distro}"
 REDHAT_SUPPORT_PRODUCT_VERSION="%{major}.%{minor}%{?beta: %{beta}}"
+SUPPORT_END=%{eol_date}
 EOF
 
 # Create the symlink for /etc/os-release
