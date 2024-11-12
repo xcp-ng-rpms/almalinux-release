@@ -1,7 +1,7 @@
 %global distro  AlmaLinux
-%global release_name Seafoam Ocelot
+%global release_name Teal Serval
 %global major   9
-%global minor   4
+%global minor   5
 %global eol_date 2032-06-01
 
 Name:           almalinux-release
@@ -336,6 +336,9 @@ install -p -m 0644 %{SOURCE600} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
 
 
 %changelog
+* Tue Nov 12 2024 Eduard Abdullin <eabdullin@almalinux.org> - 9.5-1
+- 9.5 stable
+
 * Tue Apr 30 2024 Andrew Lukoshko <alukoshko@almalinux.org> - 9.4-1
 - 9.4 stable
 
