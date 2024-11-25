@@ -1,17 +1,22 @@
 %global distro  AlmaLinux
-%global release_name Teal Serval
-%global major   9
-%global minor   5
-%global eol_date 2032-06-01
+%define release_name    Purple Lion
+%global major   10
+%global minor   0
+%global eol_date 2035-06-01
+%global beta Beta
 
 Name:           almalinux-release
 Version:        %{major}.%{minor}
-Release:        1%{?dist}
+Release:        14.4%{?dist}
 Summary:        %{distro} release files
-License:        GPLv2
+License:        GPL-2.0-or-later
 URL:            https://almalinux.org
 
 Provides:       centos-release = %{version}-%{release}
+# When running a compose for ELN, we want to make sure that we pull in the
+# correct templates when lorax is installed. This Suggests: will clue
+# libdnf to use this set of templates instead of lorax-templates-generic.
+Suggests:       lorax-templates-almalinux
 
 # Required for a lorax run (to generate install media)
 Requires:       almalinux-repos = %{version}-%{release}
@@ -25,6 +30,7 @@ Provides:       redhat-release = %{version}-%{release}
 # https://github.com/rpm-software-management/dnf/blob/4.2.23/dnf/const.py.in#L26
 Provides:       system-release = %{version}-%{release}
 Provides:       system-release(releasever) = %{major}
+Conflicts:      system-release
 
 # required by libdnf
 # https://github.com/rpm-software-management/libdnf/blob/0.48.0/libdnf/module/ModulePackage.cpp#L472
@@ -40,14 +46,6 @@ Source303:      99-default-disable.preset
 Source304:      50-redhat.conf
 
 Source400:      alsecureboot001.cer
-# kernel signing certificate
-Source401:      alsecureboot001.cer
-# grub2 signing certificate
-Source402:      alsecureboot001.cer
-# Fwupd signing certificate
-Source403:      alsecureboot001.cer
-# UKI signing certificate
-Source404:      alsecureboot001.cer
 
 Source500:      almalinux-appstream.repo
 Source501:      almalinux-baseos.repo
@@ -57,12 +55,11 @@ Source504:      almalinux-highavailability.repo
 Source505:      almalinux-resilientstorage.repo
 Source506:      almalinux-sap.repo
 Source507:      almalinux-saphana.repo
-Source508:      almalinux-plus.repo
 # Only for x86_64
 Source510:      almalinux-nfv.repo
 Source511:      almalinux-rt.repo
 
-Source600:      RPM-GPG-KEY-AlmaLinux-9
+Source600:      RPM-GPG-KEY-AlmaLinux-10
 
 %package -n almalinux-sb-certs
 Summary: %{distro} public secureboot certificates
@@ -70,15 +67,19 @@ Group: System Environment/Base
 Provides: system-sb-certs = %{version}-%{release}
 Provides: redhat-sb-certs = %{version}-%{release}
 Provides: centos-sb-certs = %{version}-%{release}
+Provides: almalinux-sb-certs = %{version}-%{release}
 
 %package -n almalinux-repos
 Summary:        %{distro} package repositories
 Requires:       almalinux-release = %{version}-%{release}
 Requires:       almalinux-gpg-keys = %{version}-%{release}
+# Required by CentOS SIGs release packages
+Provides:       centos-stream-repos = %{version}-%{release}
 
 %package -n almalinux-gpg-keys
 Summary:        %{distro} RPM keys
-
+# Required by CentOS SIGs release packages
+Provides:       centos-gpg-keys = %{version}-%{release}
 
 %description
 %{distro} release files.
@@ -91,7 +92,6 @@ This package provides the package repository files for %{distro}.
 
 %description -n almalinux-gpg-keys
 This package provides the RPM signature keys for %{distro}.
-
 
 %install
 # copy license and contributors doc here for %%license and %%doc macros
@@ -124,13 +124,14 @@ ln -s almalinux-release %{buildroot}%{_sysconfdir}/redhat-release
 %global dist_bug_report_url https://bugs.almalinux.org/
 
 # debuginfod server, as used in elfutils.spec.
-# %global dist_debuginfod_url %{nil}
+# %global dist_debuginfod_url https://debuginfod.centos.org/
 # -------------------------------------------------------------------------
+
 
 # Create the os-release file
 install -d -m 0755 %{buildroot}%{_prefix}/lib
 cat > %{buildroot}%{_prefix}/lib/os-release << EOF
-NAME="%{distro}"
+NAME="%{dist_name}"
 VERSION="%{major}.%{minor} (%{release_name})"
 ID="almalinux"
 ID_LIKE="rhel centos fedora"
@@ -142,6 +143,8 @@ LOGO="fedora-logo-icon"
 CPE_NAME="cpe:/o:almalinux:almalinux:%{major}::baseos"
 HOME_URL="%{dist_home_url}"
 DOCUMENTATION_URL="https://wiki.almalinux.org/"
+VENDOR_NAME="AlmaLinux"
+VENDOR_URL="%{dist_home_url}"
 BUG_REPORT_URL="%{dist_bug_report_url}"
 
 ALMALINUX_MANTISBT_PROJECT="AlmaLinux-%{major}"
@@ -175,8 +178,9 @@ cat > %{buildroot}%{_rpmmacrodir}/macros.dist << EOF
 %%centos_ver %{major}
 %%centos %{major}
 %%rhel %{major}
-%%dist %%{!?distprefix0:%%{?distprefix}}%%{expand:%%{lua:for i=0,9999 do print("%%{?distprefix" .. i .."}") end}}.el%{major}%%{?with_bootstrap:%{__bootstrap}}
 %%el%{major} 1
+%%distcore            .el%{major}
+%%dist %%{!?distprefix0:%%{?distprefix}}%%{expand:%%{lua:for i=0,9999 do print("%%{?distprefix" .. i .."}") end}}%%{distcore}%%{?distsuffix}%%{?with_bootstrap:%{__bootstrap}}
 %%dist_vendor         %{dist_vendor}
 %%dist_name           %{dist_name}
 %%dist_home_url       %{dist_home_url}
@@ -213,28 +217,29 @@ install -d -m 0755 %{buildroot}%{_datadir}/pki/sb-certs/
 
 # Install aarch64 certs
 install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-ca-aarch64.cer
-install -m 644 %{SOURCE401} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-kernel-aarch64.cer
-install -m 644 %{SOURCE402} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-grub2-aarch64.cer
-install -m 644 %{SOURCE403} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-fwupd-aarch64.cer
-install -m 644 %{SOURCE404} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-uki-virt-aarch64.cer
+install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-kernel-aarch64.cer
+install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-grub2-aarch64.cer
+install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-fwupd-aarch64.cer
+install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-uki-virt-aarch64.cer
+
 
 # Install x86_64 certs
 install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-ca-x86_64.cer
-install -m 644 %{SOURCE401} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-kernel-x86_64.cer
-install -m 644 %{SOURCE402} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-grub2-x86_64.cer
-install -m 644 %{SOURCE403} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-fwupd-x86_64.cer
-install -m 644 %{SOURCE404} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-uki-virt-x86_64.cer
+install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-kernel-x86_64.cer
+install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-grub2-x86_64.cer
+install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-fwupd-x86_64.cer
+install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-uki-virt-x86_64.cer
 
 # Install ppc64le certs
 install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-ca-ppc64le.cer
-install -m 644 %{SOURCE401} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-kernel-ppc64le.cer
-install -m 644 %{SOURCE402} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-grub2-ppc64le.cer
-install -m 644 %{SOURCE404} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-uki-virt-ppc64le.cer
+install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-kernel-ppc64le.cer
+install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-grub2-ppc64le.cer
+install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-uki-virt-ppc64le.cer
 
 # Install s390x certs
 install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-ca-s390x.cer
-install -m 644 %{SOURCE401} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-kernel-s390x.cer
-install -m 644 %{SOURCE404} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-uki-virt-s390x.cer
+install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-kernel-s390x.cer
+install -m 644 %{SOURCE400} %{buildroot}%{_datadir}/pki/sb-certs/secureboot-uki-virt-s390x.cer
 
 # Link x86_64 certs
 ln -sr %{buildroot}%{_datadir}/pki/sb-certs/secureboot-ca-x86_64.cer %{buildroot}%{_sysconfdir}/pki/sb-certs/secureboot-ca-x86_64.cer
@@ -271,11 +276,16 @@ install -p -m 0644 %{SOURCE504} %{buildroot}%{_sysconfdir}/yum.repos.d/
 install -p -m 0644 %{SOURCE505} %{buildroot}%{_sysconfdir}/yum.repos.d/
 install -p -m 0644 %{SOURCE506} %{buildroot}%{_sysconfdir}/yum.repos.d/
 install -p -m 0644 %{SOURCE507} %{buildroot}%{_sysconfdir}/yum.repos.d/
-install -p -m 0644 %{SOURCE508} %{buildroot}%{_sysconfdir}/yum.repos.d/
 # RT and NFV are only for x86_64
 %ifarch x86_64
 install -p -m 0644 %{SOURCE510} %{buildroot}%{_sysconfdir}/yum.repos.d/
 install -p -m 0644 %{SOURCE511} %{buildroot}%{_sysconfdir}/yum.repos.d/
+%endif
+
+# Replace basearch to x86_64_v2
+%ifarch x86_64_v2
+sed -i "s/\$basearch/x86_64_v2/g" %{buildroot}%{_sysconfdir}/yum.repos.d/*.repo
+sed -i '/^mirrorlist=/ s|$|?arch=x86_64_v2|g' %{buildroot}%{_sysconfdir}/yum.repos.d/*.repo
 %endif
 
 # dnf variables
@@ -285,6 +295,13 @@ echo "%{major}-stream" > %{buildroot}%{_sysconfdir}/dnf/vars/stream
 # copy GPG keys
 install -d -m 0755 %{buildroot}%{_sysconfdir}/pki/rpm-gpg
 install -p -m 0644 %{SOURCE600} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
+
+# These variables should be set in the build environment to change rpm names
+mkdir -p %{buildroot}%{_sysconfdir}/rpm
+%ifarch x86_64_v2
+echo '%%_target_platform x86_64-%%{_vendor}-%%{_target_os}%%{?_gnu}' >> %{buildroot}%{_sysconfdir}/rpm/macros.x86_64_v2
+echo '%%x86_64_v2 1' >> %{buildroot}%{_sysconfdir}/rpm/macros.x86_64_v2
+%endif
 
 
 %files
@@ -306,6 +323,9 @@ install -p -m 0644 %{SOURCE600} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
 %{_prefix}/lib/systemd/system-preset/*
 %{_prefix}/lib/systemd/user-preset/*
 %{_prefix}/lib/sysctl.d/50-redhat.conf
+%ifarch x86_64_v2
+%config(noreplace) %{_sysconfdir}/rpm/macros.x86_64_v2
+%endif
 
 %files -n almalinux-sb-certs
 # Note to future packagers:
@@ -324,7 +344,6 @@ install -p -m 0644 %{SOURCE600} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-resilientstorage.repo
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-sap.repo
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-saphana.repo
-%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-plus.repo
 %ifarch x86_64
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-nfv.repo
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-rt.repo
@@ -334,34 +353,6 @@ install -p -m 0644 %{SOURCE600} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
 %files -n almalinux-gpg-keys
 %{_sysconfdir}/pki/rpm-gpg
 
-
 %changelog
-* Tue Nov 12 2024 Eduard Abdullin <eabdullin@almalinux.org> - 9.5-1
-- 9.5 stable
-
-* Tue Apr 30 2024 Andrew Lukoshko <alukoshko@almalinux.org> - 9.4-1
-- 9.4 stable
-
-* Tue Nov 07 2023 Andrew Lukoshko <alukoshko@almalinux.org> - 9.3-1
-- 9.3 stable
-
-* Tue May 02 2023 Andrew Lukoshko <alukoshko@almalinux.org> - 9.2-1
-- 9.2 stable
-
-* Tue Nov 15 2022 Andrew Lukoshko <alukoshko@almalinux.org> - 9.1-1.9
-- 9.1 stable
-
-* Wed Jun 22 2022 Andrew Lukoshko <alukoshko@almalinux.org> - 9.0-4
-- Fix AlmaLinux version in EULA
-
-* Mon May 23 2022 Andrew Lukoshko <alukoshko@almalinux.org> - 9.0-3
-- 9.0 stable
-- Split repo files
-- Add SAP and SAPHANA repos
-
-* Thu Apr 21 2022 Andrew Lukoshko <alukoshko@almalinux.org> - 9.0-2
-- Update repo URLs
-- Remove centos-stream-release from provides
-
-* Mon Jan 24 2022 Andrew Lukoshko <alukoshko@almalinux.org> - 9.0-1
-- Initial release for 9.0 beta
+* Mon Nov 25 2024 Eduard Abdullin <eabdullin@almalinux.org> - 10.0-14.4
+- Initial release
