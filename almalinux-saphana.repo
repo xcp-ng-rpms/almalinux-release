@@ -12,7 +12,7 @@ enabled_metadata=0
 [saphana-debuginfo]
 name=AlmaLinux $releasever - SAPHANA - Debug
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/$releasever/saphana-debug
-# baseurl=https://repo.almalinux.org/vault/$releasever/SAPHANA/debug/$basearch/
+# baseurl=https://vault.almalinux.org/$releasever/SAPHANA/debug/$basearch/
 enabled=0
 gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10
@@ -22,7 +22,7 @@ enabled_metadata=0
 [saphana-source]
 name=AlmaLinux $releasever - SAPHANA - Source
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/$releasever/saphana-source
-# baseurl=https://repo.almalinux.org/vault/$releasever/SAPHANA/Source/
+# baseurl=https://vault.almalinux.org/$releasever/SAPHANA/Source/
 enabled=0
 gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10

@@ -12,7 +12,7 @@ enabled_metadata=0
 [nfv-debuginfo]
 name=AlmaLinux $releasever - NFV - Debug
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/$releasever/nfv-debug
-# baseurl=https://repo.almalinux.org/vault/$releasever/NFV/debug/$basearch/
+# baseurl=https://vault.almalinux.org/$releasever/NFV/debug/$basearch/
 enabled=0
 gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10
@@ -22,7 +22,7 @@ enabled_metadata=0
 [nfv-source]
 name=AlmaLinux $releasever - NFV - Source
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/$releasever/nfv-source
-# baseurl=https://repo.almalinux.org/vault/$releasever/NFV/Source/
+# baseurl=https://vault.almalinux.org/$releasever/NFV/Source/
 enabled=0
 gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10

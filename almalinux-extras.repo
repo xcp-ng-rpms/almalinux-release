@@ -12,7 +12,7 @@ enabled_metadata=0
 [extras-debuginfo]
 name=AlmaLinux $releasever - Extras - Debug
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/$releasever/extras-debug
-# baseurl=https://repo.almalinux.org/vault/$releasever/extras/debug/$basearch/
+# baseurl=https://vault.almalinux.org/$releasever/extras/debug/$basearch/
 enabled=0
 gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10
@@ -22,7 +22,7 @@ enabled_metadata=0
 [extras-source]
 name=AlmaLinux $releasever - Extras - Source
 mirrorlist=https://mirrors.almalinux.org/mirrorlist/$releasever/extras-source
-# baseurl=https://repo.almalinux.org/vault/$releasever/extras/Source/
+# baseurl=https://vault.almalinux.org/$releasever/extras/Source/
 enabled=0
 gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10
