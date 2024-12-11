@@ -52,9 +52,8 @@ Source501:      almalinux-baseos.repo
 Source502:      almalinux-crb.repo
 Source503:      almalinux-extras.repo
 Source504:      almalinux-highavailability.repo
-Source505:      almalinux-resilientstorage.repo
-Source506:      almalinux-sap.repo
-Source507:      almalinux-saphana.repo
+Source505:      almalinux-sap.repo
+Source506:      almalinux-saphana.repo
 # Only for x86_64
 Source510:      almalinux-nfv.repo
 Source511:      almalinux-rt.repo
@@ -347,7 +346,6 @@ echo '%%x86_64_v2 1' >> %{buildroot}%{_sysconfdir}/rpm/macros.x86_64_v2
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-crb.repo
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-extras.repo
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-highavailability.repo
-%config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-resilientstorage.repo
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-sap.repo
 %config(noreplace) %{_sysconfdir}/yum.repos.d/almalinux-saphana.repo
 %ifarch x86_64
