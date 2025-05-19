@@ -56,7 +56,7 @@ enable avahi-daemon.*
 enable cups.socket
 enable cups.path
 
-# RHELBLD-15232: We need the full service enabled to act as a print server
+# RHEL-37762: We need the full service enabled to act as a print server
 enable cups.service
 
 # The various syslog implementations
@@ -360,6 +360,10 @@ enable device_cio_free.service
 # https://bugzilla.redhat.com/show_bug.cgi?id=1630514
 enable stratisd.service
 
+# nvme auto connect
+# RHEL-76850
+enable nvmefc-boot-connections.service
+
 # Enable a service to finalize staged OSTree changes at shutdown
 # https://bugzilla.redhat.com/show_bug.cgi?id=1639372
 enable ostree-finalize-staged.path
@@ -419,9 +423,9 @@ enable thermald.service
 # https://pagure.io/fesco/issue/2457
 enable uresourced.service
 
-# enable power-profiles-daemon
-# https://pagure.io/fedora-workstation/issue/191
-enable power-profiles-daemon.service
+# enable tuned-ppd.service
+# https://issues.redhat.com/browse/RHEL-68853
+enable tuned-ppd.service
 
 # Enable clevis-luks-askpass.path
 # https://bugzilla.redhat.com/show_bug.cgi?id=2101719
@@ -465,3 +469,6 @@ enable cockpit.socket
 
 # https://fedoraproject.org/wiki/Changes/EnableFwupdRefreshByDefault
 enable fwupd-refresh.timer
+
+# RHEL-67012
+enable fips-crypto-policy-overlay.service
