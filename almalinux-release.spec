@@ -6,7 +6,7 @@
 
 Name:           almalinux-release
 Version:        %{major}.%{minor}
-Release:        31%{?dist}
+Release:        31%{?dist}.0.1
 Summary:        %{distro} release files
 Group:          System Environment/Base
 License:        GPL-2.0-or-later
@@ -68,6 +68,8 @@ Source510:      almalinux-nfv.repo
 Source511:      almalinux-rt.repo
 
 Source600:      RPM-GPG-KEY-AlmaLinux-10
+
+Source700:      macros.x86_64_v2
 
 %package -n almalinux-sb-certs
 Summary: %{distro} public secureboot certificates
@@ -319,8 +321,7 @@ install -p -m 0644 %{SOURCE600} %{buildroot}%{_sysconfdir}/pki/rpm-gpg/
 # These variables should be set in the build environment to change rpm names
 mkdir -p %{buildroot}%{_sysconfdir}/rpm
 %ifarch x86_64_v2
-echo '%%_target_platform x86_64-%%{_vendor}-%%{_target_os}%%{?_gnu}' >> %{buildroot}%{_sysconfdir}/rpm/macros.x86_64_v2
-echo '%%x86_64_v2 1' >> %{buildroot}%{_sysconfdir}/rpm/macros.x86_64_v2
+install -p -m 0644 %{SOURCE700}  %{buildroot}%{_sysconfdir}/rpm/
 %endif
 
 
@@ -374,6 +375,9 @@ echo '%%x86_64_v2 1' >> %{buildroot}%{_sysconfdir}/rpm/macros.x86_64_v2
 %{_sysconfdir}/pki/rpm-gpg
 
 %changelog
+* Wed Aug 27 2025 Eduard Abdullin <eabdullin@almalinux.org> - 10.0-31.0.1
+- Redefine __cflags_arch_x86_64_level and __cflags_arch_x86_64 macroses for x86_64_v2
+
 * Thu May 29 2025 Neal Gompa <ngompa@almalinux.org> - 10.0-31
 - Enable CRB repository by default
 
