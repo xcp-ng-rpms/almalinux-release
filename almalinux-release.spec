@@ -6,7 +6,7 @@
 
 Name:           almalinux-release
 Version:        %{major}.%{minor}
-Release:        31%{?dist}.0.1
+Release:        32%{?dist}
 Summary:        %{distro} release files
 Group:          System Environment/Base
 License:        GPL-2.0-or-later
@@ -375,7 +375,7 @@ install -p -m 0644 %{SOURCE700}  %{buildroot}%{_sysconfdir}/rpm/
 %{_sysconfdir}/pki/rpm-gpg
 
 %changelog
-* Wed Aug 27 2025 Eduard Abdullin <eabdullin@almalinux.org> - 10.0-31.0.1
+* Tue Sep 09 2025 Eduard Abdullin <eabdullin@almalinux.org> - 10.0-32
 - Redefine __cflags_arch_x86_64_level and __cflags_arch_x86_64 macroses for x86_64_v2
 
 * Thu May 29 2025 Neal Gompa <ngompa@almalinux.org> - 10.0-31
