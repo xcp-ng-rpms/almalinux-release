@@ -6,7 +6,7 @@
 
 Name:           almalinux-release
 Version:        %{major}.%{minor}
-Release:        32%{?dist}
+Release:        32.0.ydi.1%{?dist}
 Summary:        %{distro} release files
 Group:          System Environment/Base
 License:        GPL-2.0-or-later
@@ -110,7 +110,8 @@ cp %{SOURCE201} ./docs
 
 # create /etc/system-release and /etc/redhat-release
 install -d -m 0755 %{buildroot}%{_sysconfdir}
-echo "%{distro} release %{major}.%{minor}%{?beta: %{beta}} (%{release_name})" > %{buildroot}%{_sysconfdir}/almalinux-release
+# XCP-ng: provided by xcp-ng-release
+#echo "%{distro} release %{major}.%{minor}%{?beta: %{beta}} (%{release_name})" > %{buildroot}%{_sysconfdir}/almalinux-release
 ln -s almalinux-release %{buildroot}%{_sysconfdir}/system-release
 ln -s almalinux-release %{buildroot}%{_sysconfdir}/redhat-release
 
@@ -138,37 +139,39 @@ ln -s almalinux-release %{buildroot}%{_sysconfdir}/redhat-release
 # -------------------------------------------------------------------------
 
 
-# Create the os-release file
-install -d -m 0755 %{buildroot}%{_prefix}/lib
-cat > %{buildroot}%{_prefix}/lib/os-release << EOF
-NAME="%{dist_name}"
-VERSION="%{major}.%{minor} (%{release_name})"
-ID="almalinux"
-ID_LIKE="rhel centos fedora"
-VERSION_ID="%{major}.%{minor}"
-PLATFORM_ID="platform:el%{major}"
-PRETTY_NAME="%{distro} %{major}.%{minor}%{?beta: %{beta}} (%{release_name})"
-ANSI_COLOR="0;34"
-LOGO="fedora-logo-icon"
-CPE_NAME="cpe:/o:almalinux:almalinux:%{major}::baseos"
-HOME_URL="%{dist_home_url}"
-DOCUMENTATION_URL="https://wiki.almalinux.org/"
-VENDOR_NAME="AlmaLinux"
-VENDOR_URL="%{dist_home_url}"
-BUG_REPORT_URL="%{dist_bug_report_url}"
-
-ALMALINUX_MANTISBT_PROJECT="AlmaLinux-%{major}"
-ALMALINUX_MANTISBT_PROJECT_VERSION="%{major}.%{minor}"
-REDHAT_SUPPORT_PRODUCT="%{distro}"
-REDHAT_SUPPORT_PRODUCT_VERSION="%{major}.%{minor}%{?beta: %{beta}}"
-SUPPORT_END=%{eol_date}
-EOF
+# XCP-ng: provided by xcp-ng-release
+# # Create the os-release file
+# install -d -m 0755 %{buildroot}%{_prefix}/lib
+# cat > %{buildroot}%{_prefix}/lib/os-release << EOF
+# NAME="%{dist_name}"
+# VERSION="%{major}.%{minor} (%{release_name})"
+# ID="almalinux"
+# ID_LIKE="rhel centos fedora"
+# VERSION_ID="%{major}.%{minor}"
+# PLATFORM_ID="platform:el%{major}"
+# PRETTY_NAME="%{distro} %{major}.%{minor}%{?beta: %{beta}} (%{release_name})"
+# ANSI_COLOR="0;34"
+# LOGO="fedora-logo-icon"
+# CPE_NAME="cpe:/o:almalinux:almalinux:%{major}::baseos"
+# HOME_URL="%{dist_home_url}"
+# DOCUMENTATION_URL="https://wiki.almalinux.org/"
+# VENDOR_NAME="AlmaLinux"
+# VENDOR_URL="%{dist_home_url}"
+# BUG_REPORT_URL="%{dist_bug_report_url}"
+# 
+# ALMALINUX_MANTISBT_PROJECT="AlmaLinux-%{major}"
+# ALMALINUX_MANTISBT_PROJECT_VERSION="%{major}.%{minor}"
+# REDHAT_SUPPORT_PRODUCT="%{distro}"
+# REDHAT_SUPPORT_PRODUCT_VERSION="%{major}.%{minor}%{?beta: %{beta}}"
+# SUPPORT_END=%{eol_date}
+# EOF
 
 # Create the symlink for /etc/os-release
 ln -s ../usr/lib/os-release %{buildroot}%{_sysconfdir}/os-release
 
-# write cpe to /etc/system/release-cpe
-echo "cpe:/o:almalinux:almalinux:%{major}::baseos" > %{buildroot}%{_sysconfdir}/system-release-cpe
+# XCP-ng: provided by xcp-ng-release (when needed)
+# # write cpe to /etc/system/release-cpe
+# echo "cpe:/o:almalinux:almalinux:%{major}::baseos" > %{buildroot}%{_sysconfdir}/system-release-cpe
 
 # create /etc/issue, /etc/issue.net and /etc/issue.d
 echo '\S' > %{buildroot}%{_sysconfdir}/issue
@@ -177,25 +180,26 @@ cp %{buildroot}%{_sysconfdir}/issue{,.net}
 echo >> %{buildroot}%{_sysconfdir}/issue
 mkdir -p %{buildroot}%{_sysconfdir}/issue.d
 
-# set up the dist tag macros
-mkdir -p %{buildroot}%{_rpmmacrodir}
-cat > %{buildroot}%{_rpmmacrodir}/macros.dist << EOF
-# dist macros.
-
-%%__bootstrap ~bootstrap
-%%almalinux_ver %{major}
-%%almalinux %{major}
-%%centos_ver %{major}
-%%centos %{major}
-%%rhel %{major}
-%%el%{major} 1
-%%distcore            .el%{major}
-%%dist %%{!?distprefix0:%%{?distprefix}}%%{expand:%%{lua:for i=0,9999 do print("%%{?distprefix" .. i .."}") end}}%%{distcore}%%{?distsuffix}%%{?with_bootstrap:%{__bootstrap}}
-%%dist_vendor         %{dist_vendor}
-%%dist_name           %{dist_name}
-%%dist_home_url       %{dist_home_url}
-%%dist_bug_report_url %{dist_bug_report_url}
-EOF
+# XCP-ng: provided by xcp-ng-release
+# # set up the dist tag macros
+# mkdir -p %{buildroot}%{_rpmmacrodir}
+# cat > %{buildroot}%{_rpmmacrodir}/macros.dist << EOF
+# # dist macros.
+# 
+# %%__bootstrap ~bootstrap
+# %%almalinux_ver %{major}
+# %%almalinux %{major}
+# %%centos_ver %{major}
+# %%centos %{major}
+# %%rhel %{major}
+# %%el%{major} 1
+# %%distcore            .el%{major}
+# %%dist %%{!?distprefix0:%%{?distprefix}}%%{expand:%%{lua:for i=0,9999 do print("%%{?distprefix" .. i .."}") end}}%%{distcore}%%{?distsuffix}%%{?with_bootstrap:%{__bootstrap}}
+# %%dist_vendor         %{dist_vendor}
+# %%dist_name           %{dist_name}
+# %%dist_home_url       %{dist_home_url}
+# %%dist_bug_report_url %{dist_bug_report_url}
+# EOF
 
 # make almalinux-release a protected package
 install -p -d -m 755 %{buildroot}%{_sysconfdir}/dnf/protected.d/
@@ -329,19 +333,19 @@ install -p -m 0644 %{SOURCE700}  %{buildroot}%{_sysconfdir}/rpm/
 %license docs/LICENSE
 %{_sysconfdir}/redhat-release
 %{_sysconfdir}/system-release
-%{_sysconfdir}/almalinux-release
+# %%{_sysconfdir}/almalinux-release
 %config(noreplace) %{_sysconfdir}/os-release
-%config %{_sysconfdir}/system-release-cpe
+# %%config %%{_sysconfdir}/system-release-cpe
 %config(noreplace) %{_sysconfdir}/issue
 %config(noreplace) %{_sysconfdir}/issue.net
 %dir %{_sysconfdir}/issue.d
 %{_sysconfdir}/dnf/protected.d/almalinux-release.conf
 %dir %{_sysconfdir}/yum.repos.d
 %ghost %{_sysconfdir}/yum.repos.d/redhat.repo
-%{_rpmmacrodir}/macros.dist
+# %%{_rpmmacrodir}/macros.dist
 %{_datadir}/redhat-release
 %{_datadir}/almalinux-release
-%{_prefix}/lib/os-release
+# %%{_prefix}/lib/os-release
 %{_prefix}/lib/systemd/system-preset/*
 %{_prefix}/lib/systemd/user-preset/*
 %{_prefix}/lib/sysctl.d/50-redhat.conf
@@ -375,6 +379,14 @@ install -p -m 0644 %{SOURCE700}  %{buildroot}%{_sysconfdir}/rpm/
 %{_sysconfdir}/pki/rpm-gpg
 
 %changelog
+* Tue Nov 18 2025 Yann Dirson <yann.dirson@vates.tech> - 10.0-32.0.ydi.1
+- Minimal modifications to be used as an upstream:
+  * remove files that have to be customized:
+    - /usr/lib/os-release
+    - /etc/almalinux-release
+    - /etc/system-release-cpe
+    - /usr/lib/rpm/macros.d/macros.dist
+
 * Tue Sep 09 2025 Eduard Abdullin <eabdullin@almalinux.org> - 10.0-32
 - Redefine __cflags_arch_x86_64_level and __cflags_arch_x86_64 macroses for x86_64_v2
 
